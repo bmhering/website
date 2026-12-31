@@ -22,16 +22,6 @@ fonts/             IBM Plex Mono, Latin subset
 CNAME              domain for GitHub Pages
 ```
 
-## Run it locally
-
-```sh
-git clone https://github.com/bmhering/website.git
-cd website
-python3 -m http.server 8000
-```
-
-Then open [localhost:8000](http://localhost:8000). Opening `index.html` directly in the browser works too.
-
 ## Deployment
 
 GitHub Pages publishes every push to `main`.
