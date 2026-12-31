@@ -13,7 +13,7 @@
 <meta property="og:description" content="C#, ASP.NET Core &amp; Blazor. Freelance für kleine und mittlere Projekte, remote.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111113'/%3E%3Cpolyline points='14,20 27,32 14,44' fill='none' stroke='%23f5f5f2' stroke-width='6' stroke-linecap='square'/%3E%3Crect x='32' y='40' width='20' height='6' fill='%23f5f5f2'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Benedikt Magnus Hering","jobTitle":"Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Stuttgart","addressCountry":"DE"},"knowsAbout":["C#","ASP.NET Core","Blazor","Entity Framework Core","Docker","Kubernetes"],"sameAs":["https://www.linkedin.com/in/benedikt-magnus-hering-302bb816a"]}
+{"@context":"https://schema.org","@type":"Person","name":"Benedikt Magnus Hering","jobTitle":"Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Stuttgart","addressCountry":"DE"},"knowsAbout":["C#","ASP.NET Core","Blazor","Entity Framework Core","Docker","Kubernetes"],"sameAs":["https://www.linkedin.com/in/benedikt-magnus-hering-302bb816a","https://github.com/bmhering"]}
 </script>
 <style>
 /* Schrift lokal gehostet (DSGVO): IBM Plex Mono, SIL Open Font License, siehe fonts/OFL-LICENSE.txt */
@@ -108,6 +108,19 @@ section.sec{padding-block:80px 0}
 .show .tags{margin-top:10px;font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 14px}
 .show .tags span::before{content:"+ ";color:var(--ok)}
 
+/* projects */
+.proj{border-left:1px dashed var(--line);padding:4px 0 4px 14px;margin-top:22px;font-size:14px}
+.proj h3{color:var(--bright);font-size:15px;font-weight:700}
+.proj h3 a{text-decoration-color:var(--dim);text-decoration-thickness:1px;text-underline-offset:5px}
+.proj h3 a:hover{text-decoration-color:currentColor}
+.proj h3 span{color:var(--dim);font-weight:400}
+.proj p{max-width:66ch;margin-top:8px}
+.proj pre.ascii{margin:16px 0 14px}
+.proj pre.narrow{display:none}
+@media(max-width:560px){.proj pre.wide{display:none}.proj pre.narrow{display:block}}
+.proj .tags{margin-top:12px;font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 14px}
+.proj .tags span::before{content:"+ ";color:var(--ok)}
+
 /* stack */
 pre.ascii{font:inherit;font-size:13.5px;line-height:1.55;white-space:pre;overflow-x:auto;min-width:0}
 pre.ascii .hd{color:var(--bright);font-weight:500}
@@ -136,6 +149,7 @@ footer .br{font-size:12px}
     <a class="mark" href="#top">BENEDIKT.HERING<span class="cur" aria-hidden="true"></span></a>
     <nav aria-label="Navigation">
       <a class="br" href="#log">log</a>
+      <a class="br" href="#projekte" data-en="projects">projekte</a>
       <a class="br" href="#stack">stack</a>
       <a class="br" href="#kontakt" data-en="contact">kontakt</a>
       <button class="br" id="langBtn" type="button" aria-label="Switch to English">EN</button>
@@ -160,6 +174,7 @@ footer .br{font-size:12px}
       <div class="chips" aria-label="Befehle">
         <button class="br" type="button" data-cmd="services">services</button>
         <button class="br" type="button" data-cmd="process">process</button>
+        <button class="br" type="button" data-cmd="projects">projects</button>
         <button class="br" type="button" data-cmd="stack">stack</button>
         <button class="br" type="button" data-cmd="contact">contact</button>
         <button class="br" type="button" data-cmd="help">help</button>
@@ -246,6 +261,34 @@ footer .br{font-size:12px}
   </div>
 </section>
 
+<section class="sec" id="projekte">
+  <div class="wrap">
+    <div class="h"><h2 data-en="Projects">Projekte</h2><span class="cmd">cat voice-to-crm/README.md</span></div>
+    <div class="proj">
+      <h3><a href="https://github.com/bmhering/voice-to-crm" target="_blank" rel="noopener">voice-to-crm</a> <span aria-hidden="true">↗</span></h3>
+      <p data-en="Dictate a customer visit, and the report and follow-up tasks appear in the CRM. A small Go backend sends the recording to OpenAI and submits the result to the right company in HubSpot.">Kundenbesuch einsprechen, und Bericht und Aufgaben stehen im CRM. Ein kleines Go-Backend schickt die Aufnahme an OpenAI und trägt das Ergebnis bei der richtigen Firma in HubSpot ein.</p>
+      <pre class="ascii wide" role="img" aria-label="voice memo, API, queue, worker, OpenAI, HubSpot">+------+   +-----+   +-------+   +--------+     +---------+
+| memo |--&gt;| api |--&gt;| queue |--&gt;| worker |--+-&gt;| <span class="hd">openai</span>  |
++------+   +-----+   +-------+   +--------+  |  +---------+
+                                             +-&gt;| <span class="hd">hubspot</span> |
+                                                +---------+</pre>
+      <pre class="ascii narrow" role="img" aria-label="voice memo, API, queue, worker, OpenAI, HubSpot">+------+   +-----+   +-------+
+| memo |--&gt;| api |--&gt;| queue |
++------+   +-----+   +-------+
+                         |
+    +--------------------+
+    v
++--------+     +---------+
+| worker |--+-&gt;| <span class="hd">openai</span>  |
++--------+  |  +---------+
+            +-&gt;| <span class="hd">hubspot</span> |
+               +---------+</pre>
+      <p data-en="No memo gets lost, nothing is written twice, and an unclear customer is never guessed. AI agents wrote the code; I approved every spec and every result.">Kein Memo geht verloren, nichts wird doppelt geschrieben, und ein unklarer Kunde wird nie geraten. Den Code haben KI-Agenten geschrieben, jede Spezifikation und jedes Ergebnis habe ich freigegeben.</p>
+      <div class="tags"><span>Go</span><span>Gin</span><span>OpenAI API</span><span>HubSpot API</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="stack">
   <div class="wrap">
     <div class="h"><h2>Stack</h2><span class="cmd">dotnet list package</span></div>
@@ -276,6 +319,7 @@ footer .br{font-size:12px}
     <div class="cta">
       <button class="br solid" id="copyBtn" type="button" data-en="copy address">adresse kopieren</button>
       <a class="br" href="https://www.linkedin.com/in/benedikt-magnus-hering-302bb816a" target="_blank" rel="noopener">linkedin ↗</a>
+      <a class="br" href="https://github.com/bmhering" target="_blank" rel="noopener">github ↗</a>
     </div>
     <div class="clines">
       <div>loc  <b>Stuttgart, Germany · remote</b></div>
@@ -370,12 +414,13 @@ footer .br{font-size:12px}
         ["Status","● offen für Projekte"]
       ],
       tip:"Tipp: 'services' zeigt, was ich anbiete. 'help' zeigt alle Befehle.",
-      help:"Befehle:\n  services   was ich anbiete\n  process    wie die Zusammenarbeit läuft\n  stack      womit ich arbeite\n  contact    wie du mich erreichst\n  neofetch   die Übersicht von oben\n  git log    zum Werdegang springen\n  lang en    switch to english\n  clear      Ausgabe leeren",
+      help:"Befehle:\n  services   was ich anbiete\n  process    wie die Zusammenarbeit läuft\n  projects   woran ich gebaut habe\n  stack      womit ich arbeite\n  contact    wie du mich erreichst\n  neofetch   die Übersicht von oben\n  git log    zum Werdegang springen\n  lang en    switch to english\n  clear      Ausgabe leeren",
       services:"Neben meiner Festanstellung: kleine & mittlere Projekte, remote.\n\n  → technische Beratung & Konzeption\n  → Webanwendungen mit .NET und Blazor\n  → Modernisierung bestehender Software\n  → APIs & Schnittstellen\n  → Docker & Deployment\n  → Websites\n\nNicht im Angebot: Projekte aus der Versicherungsbranche.\nAnfragen: 'contact'",
       process:"1. Anfrage     kurze Mail, worum es geht\n2. Call        30 min, remote, unverbindlich\n3. Angebot     Festpreis oder nach Aufwand\n4. Umsetzung   remote, mit regelmäßigen Updates\n5. Übergabe    Code, Doku, kurze Einweisung\n\nVerfügbarkeit: abends & am Wochenende\nAntwort:       innerhalb von 1–2 Werktagen\n\nLos geht's mit 'contact'",
       stack:"backend  : C#, ASP.NET Core, EF Core\nfrontend : Blazor\ndaten    : PostgreSQL\narch     : DDD, Modular Monolith, Microservices\nops      : Docker, Kubernetes, Rancher\nai       : GitHub Copilot, Claude Code",
-      contact:"mail : " + MAIL + "\nweb  : linkedin.com/in/benedikt-magnus-hering-302bb816a",
+      contact:"mail : " + MAIL + "\nweb  : linkedin.com/in/benedikt-magnus-hering-302bb816a\n       github.com/bmhering",
       jump:"→ springe zu ~/werdegang",
+      jumpProjects:"→ springe zu ~/projekte",
       sudo:"[sudo] Passwort für guest: ********\nOkay. Erzähl mir von deinem Projekt: " + MAIL,
       hire:"Festanstellung: belegt, und das bleibt auch so.\nFür Projekte nebenher: 'services'",
       rm:"Netter Versuch. Dieses Dateisystem ist schreibgeschützt.",
@@ -395,12 +440,13 @@ footer .br{font-size:12px}
         ["Status","● open for projects"]
       ],
       tip:"Tip: 'services' shows what I offer. 'help' lists all commands.",
-      help:"commands:\n  services   what I offer\n  process    how working together works\n  stack      what I work with\n  contact    how to reach me\n  neofetch   the overview from above\n  git log    jump to career\n  lang de    auf deutsch wechseln\n  clear      clear output",
+      help:"commands:\n  services   what I offer\n  process    how working together works\n  projects   what I have built\n  stack      what I work with\n  contact    how to reach me\n  neofetch   the overview from above\n  git log    jump to career\n  lang de    auf deutsch wechseln\n  clear      clear output",
       services:"Alongside my full-time job: small & mid-sized projects, remote.\n\n  → technical consulting & concepts\n  → web applications with .NET and Blazor\n  → modernising existing software\n  → APIs & integrations\n  → Docker & deployment\n  → websites\n\nNot offered: projects in the insurance industry.\nEnquiries: 'contact'",
       process:"1. Enquiry     a short mail about your project\n2. Call        30 min, remote, no obligation\n3. Quote       fixed price or time-based\n4. Delivery    remote, with regular updates\n5. Handover    code, docs, short walkthrough\n\nAvailability:  evenings & weekends\nReply:         within 1–2 business days\n\nStart with 'contact'",
       stack:"backend  : C#, ASP.NET Core, EF Core\nfrontend : Blazor\ndata     : PostgreSQL\narch     : DDD, Modular Monolith, Microservices\nops      : Docker, Kubernetes, Rancher\nai       : GitHub Copilot, Claude Code",
-      contact:"mail : " + MAIL + "\nweb  : linkedin.com/in/benedikt-magnus-hering-302bb816a",
+      contact:"mail : " + MAIL + "\nweb  : linkedin.com/in/benedikt-magnus-hering-302bb816a\n       github.com/bmhering",
       jump:"→ jumping to ~/career",
+      jumpProjects:"→ jumping to ~/projects",
       sudo:"[sudo] password for guest: ********\nOkay. Tell me about your project: " + MAIL,
       hire:"Full-time position: taken, and staying that way.\nFor projects on the side: 'services'",
       rm:"Nice try. This filesystem is read-only.",
@@ -409,7 +455,7 @@ footer .br{font-size:12px}
       nf:function(c){ return "zsh: command not found: " + c + "\nhint: 'help'"; }
     }
   };
-  var COMMANDS = ["services","process","stack","contact","neofetch","whoami","git log","help","clear","lang en","lang de"];
+  var COMMANDS = ["services","process","projects","stack","contact","neofetch","whoami","git log","help","clear","lang en","lang de"];
 
   function line(html, cls){
     var d = document.createElement("div");
@@ -444,7 +490,7 @@ footer .br{font-size:12px}
     if(k === "help" || k === "?") return print(t.help);
     if(k === "services" || k === "angebot") return print(t.services);
     if(k === "process" || k === "prozess") return print(t.process);
-    if(k === "projects" || k === "ls"){ print(t.jump, "d"); document.getElementById("log").scrollIntoView(); return; }
+    if(k === "projects" || k === "projekte" || k === "ls"){ print(t.jumpProjects, "d"); document.getElementById("projekte").scrollIntoView(); return; }
     if(k === "stack") return print(t.stack);
     if(k === "contact" || k === "mail") return print(t.contact);
     if(k.indexOf("git") === 0){ print(t.jump, "d"); document.getElementById("log").scrollIntoView(); return; }
