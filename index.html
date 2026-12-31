@@ -111,13 +111,16 @@ section.sec{padding-block:80px 0}
 /* projects */
 .proj{border-left:1px dashed var(--line);padding:4px 0 4px 14px;margin-top:22px;font-size:14px}
 .proj h3{color:var(--bright);font-size:15px;font-weight:700}
-.proj .ph{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;max-width:66ch}
 .proj p{max-width:66ch;margin-top:8px}
 .proj pre.ascii{margin:16px 0 14px}
 .proj pre.narrow{display:none}
 @media(max-width:560px){.proj pre.wide{display:none}.proj pre.narrow{display:block}}
 .proj .tags{margin-top:12px;font-size:12.5px;color:var(--dim);display:flex;flex-wrap:wrap;gap:2px 14px}
 .proj .tags span::before{content:"+ ";color:var(--ok)}
+.proj .clone{margin-top:14px;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.proj .clone::before{content:"$ "}
+.proj .clone a{color:var(--fg);text-decoration-color:var(--dim);text-underline-offset:4px}
+.proj .clone a:hover{color:var(--bright);text-decoration-color:currentColor}
 
 /* stack */
 pre.ascii{font:inherit;font-size:13.5px;line-height:1.55;white-space:pre;overflow-x:auto;min-width:0}
@@ -263,7 +266,7 @@ footer .br{font-size:12px}
   <div class="wrap">
     <div class="h"><h2 data-en="Projects">Projekte</h2><span class="cmd">cat voice-to-crm/README.md</span></div>
     <div class="proj">
-      <div class="ph"><h3>voice-to-crm</h3><a class="br" href="https://github.com/bmhering/voice-to-crm" target="_blank" rel="noopener" aria-label="voice-to-crm, GitHub">github ↗</a></div>
+      <h3>voice-to-crm</h3>
       <p data-en="Dictate a customer visit, and the report and follow-up tasks appear in the CRM. A small Go backend sends the recording to OpenAI and submits the result to the right company in HubSpot.">Kundenbesuch einsprechen, und Bericht und Aufgaben stehen im CRM. Ein kleines Go-Backend schickt die Aufnahme an OpenAI und trägt das Ergebnis bei der richtigen Firma in HubSpot ein.</p>
       <pre class="ascii wide" role="img" aria-label="voice memo, API, queue, worker, OpenAI, HubSpot">+------+   +-----+   +-------+   +--------+     +---------+
 | memo |--&gt;| api |--&gt;| queue |--&gt;| worker |--+-&gt;| <span class="hd">openai</span>  |
@@ -283,6 +286,7 @@ footer .br{font-size:12px}
                +---------+</pre>
       <p data-en="No memo gets lost, nothing is written twice, and an unclear customer is never guessed. AI agents wrote the code; I approved every spec and every result.">Kein Memo geht verloren, nichts wird doppelt geschrieben, und ein unklarer Kunde wird nie geraten. Den Code haben KI-Agenten geschrieben, jede Spezifikation und jedes Ergebnis habe ich freigegeben.</p>
       <div class="tags"><span>Go</span><span>Gin</span><span>OpenAI API</span><span>HubSpot API</span></div>
+      <div class="clone">git clone <a href="https://github.com/bmhering/voice-to-crm" target="_blank" rel="noopener">https://github.com/bmhering/voice-to-crm</a></div>
     </div>
   </div>
 </section>
