@@ -111,6 +111,9 @@ section.sec{padding-block:80px 0}
 /* projects */
 .proj{border-left:1px dashed var(--line);padding:4px 0 4px 14px;margin-top:22px;font-size:14px}
 .proj h3{color:var(--bright);font-size:15px;font-weight:700}
+.proj h3 a{text-decoration-color:var(--dim);text-decoration-thickness:1px;text-underline-offset:5px}
+.proj h3 a:hover{text-decoration-color:currentColor}
+.proj h3 span{color:var(--dim);font-weight:400}
 .proj p{max-width:66ch;margin-top:8px}
 .proj pre.ascii{margin:16px 0 14px}
 .proj pre.narrow{display:none}
@@ -266,7 +269,7 @@ footer .br{font-size:12px}
   <div class="wrap">
     <div class="h"><h2 data-en="Projects">Projekte</h2><span class="cmd">cat voice-to-crm/README.md</span></div>
     <div class="proj">
-      <h3>voice-to-crm</h3>
+      <h3><a href="https://github.com/bmhering/voice-to-crm" target="_blank" rel="noopener">voice-to-crm</a> <span aria-hidden="true">↗</span></h3>
       <p data-en="Dictate a customer visit, and the report and follow-up tasks appear in the CRM. A small Go backend sends the recording to OpenAI and submits the result to the right company in HubSpot.">Kundenbesuch einsprechen, und Bericht und Aufgaben stehen im CRM. Ein kleines Go-Backend schickt die Aufnahme an OpenAI und trägt das Ergebnis bei der richtigen Firma in HubSpot ein.</p>
       <pre class="ascii wide" role="img" aria-label="voice memo, API, queue, worker, OpenAI, HubSpot">+------+   +-----+   +-------+   +--------+     +---------+
 | memo |--&gt;| api |--&gt;| queue |--&gt;| worker |--+-&gt;| <span class="hd">openai</span>  |
